@@ -87,7 +87,7 @@ setInterval(function(){var df=Math.max(0,new Date()-st);document.getElementById(
 var qs=[
 {q:"А помнишь ли ты, где был наш первый поцелуй?",o:["Кинотеатр","Во время прогулки","Дома"],c:2,w:"Точно! Дома — это было невероятно ❤️",l:"Эй, ну как так? Вспоминай внимательнее! 😉"},
 {q:"Где мы познакомились очень близко?",o:["Случайно на улице","В магазине","На биби","На лицее"],c:2,w:"Да-да, именно на биби! 🔥",l:"Мимо! Попробуй ещё раз 😄"},
-{q:"в какое время была наша первая фотка с поцелуем?",o:["17:27","18:41","16:41"],c:0,w:"умничка угадала в 16:41  😘",l:"Неее малышка моя , чуть-чуть не попала! тыкай еще раз 💋"}
+{q:"в какое время была наша первая фотка с поцелуем?",o:["16:41","18:41","17:37"],c:0,w:"умничка угадала в 16:41  😘",l:"Неее малышка моя , чуть-чуть не попала! тыкай еще раз 💋"}
 ];
 var qi=0,lk=false;
 function showQ(){lk=false;var x=qs[qi];document.getElementById('qp').textContent='ВОПРОС '+(qi+1)+' ИЗ 3';document.getElementById('qq').textContent=x.q;document.getElementById('qf').textContent='';var box=document.getElementById('qo');box.innerHTML='';x.o.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){ans(i,b)};box.appendChild(b)})}
