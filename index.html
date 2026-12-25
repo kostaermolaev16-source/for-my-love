@@ -433,3 +433,131 @@ abel {
 
   <!-- ЭКРАН 4: КВИЗ -->
   <section class="screen" id="screen-4">
+<div class="glass-card">
+            <h2>Небольшая проверка ❤️</h2>
+            <p id="quiz-question" style="margin-bottom: 20px; font-size: 1.1rem;">Загрузка вопроса...</p>
+            <div id="quiz-options" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            <p id="quiz-feedback" style="margin-top: 15px; font-size: 0.95rem; min-height: 24px; color: #ff9a9e;"></p>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 5: ПИСЬМО -->
+    <section class="screen" id="screen-5">
+        <div class="glass-card">
+            <h2>Для тебя 💌</h2>
+            <div style="text-align: left; line-height: 1.7; margin: 20px 0; font-size: 1rem;">
+                <p style="margin-bottom: 12px;">Любимая,</p>
+                <p style="margin-bottom: 12px;">Я сделал этот небольшой сайт, чтобы напомнить, как сильно я ценю каждый день рядом с тобой. С 1 января 2024 года каждый наш момент стал для меня особенным.</p>
+                <p>Спасибо за твою улыбку, тепло и за то, что ты есть. Люблю тебя! ❤️</p>
+            </div>
+            <button class="btn" onclick="goToScreen('screen-5', 'screen-1')">Посмотреть ещё раз ✨</button>
+        </div>
+    </section>
+
+    <script>
+        // 1. Функция плавного/резкого перехода между экранами
+        function goToScreen(fromId, toId) {
+            const flash = document.getElementById('flash');
+            if (flash) {
+                flash.style.opacity = '1';
+                setTimeout(() => { flash.style.opacity = '0'; }, 250);
+            }
+
+            setTimeout(() => {
+                const current = document.getElementById(fromId);
+                const next = document.getElementById(toId);
+                if (current) current.classList.remove('active');
+                if (next) next.classList.add('active');
+                if (toId === 'screen-4') loadQuiz();
+            }, 150);
+        }
+
+        // Дублируем под именем sharpTransition, если на первом экране осталась эта функция
+        function sharpTransition(fromId, toId) {
+            goToScreen(fromId || 'screen-1', toId || 'screen-2');
+        }
+
+        // 2. Счётчик времени отношений (с 01.01.2024)
+        const startDate = new Date('2024-01-01T00:00:00');
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            if (diff < 0) return;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            if (document.getElementById('days')) document.getElementById('days').innerText = days;
+            if (document.getElementById('hours')) document.getElementById('hours').innerText = hours;
+            if (document.getElementById('minutes')) document.getElementById('minutes').innerText = minutes;
+            if (document.getElementById('seconds')) document.getElementById('seconds').innerText = seconds;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 3. Вопросы для квиза (можешь поменять текст на свой)
+        const quizData = [
+            {
+                question: "Когда началась наша история?",
+                options: ["1 января 2024", "14 февраля 2024", "8 марта 2024"],
+                correct: 0
+            },
+            {
+                question: "Кто кого любит больше?",
+                options: ["Ты меня", "Я тебя", "Бесконечно оба ❤️"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            currentQuestion = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = quizData[currentQuestion];
+            const qEl = document.getElementById('quiz-question');
+            const optEl = document.getElementById('quiz-options');
+            const fbEl = document.getElementById('quiz-feedback');
+            
+            fbEl.innerText = "";
+            qEl.innerText = q.question;
+            optEl
+
+
+rHTML = "";
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index);
+                optEl.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = quizData[currentQuestion];
+            const fbEl = document.getElementById('quiz-feedback');
+
+            if (selectedIndex === q.correct) {
+                fbEl.innerText = "В точку! ✨";
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < quizData.length) {
+                        showQuestion();
+                    } else {
+                        goToScreen('screen-4', 'screen-5');
+                    }
+                }, 800);
+            } else {
+                fbEl.innerText = "Попробуй ещё раз 😉";
+            }
+        }
+    </script>
+</body>
+</html>
